@@ -1,0 +1,154 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at left, #020617, #000000);
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+}
+
+:root {
+  --accent: #ffd27d;
+  --text-main: #f1f5f9;
+  --text-sub: #94a3b8;
+}
+
+@mixin f {
+  width: 50%;
+  height: 100%;
+}
+
+@mixin s {
+  width: 50%;
+  height: 100%;
+  padding-left: 20px;
+
+  h4 {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: 0.4px;
+  }
+
+  h6 {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-sub);
+    margin-top: 6px;
+  }
+}
+
+.main {
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+  .center {
+    width: 156vh;
+    height: 160vh;
+    position: absolute;
+    top: -26%;
+    left: -79vh;
+    border-radius: 50%;
+    transform: translateX(0, -50%) rotate(100deg);
+
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,0.22), transparent 45%),
+      radial-gradient(circle at center, rgba(255,220,150,0.35), rgba(30,41,59,0.85) 55%, #020617 100%);
+
+    box-shadow:
+      inset 0 0 80px rgba(255, 220, 160, 0.22),
+      inset -40px -80px 160px rgba(0, 0, 0, 0.7),
+      0 0 120px rgba(255, 220, 160, 0.18),
+      0 0 260px rgba(255, 220, 160, 0.1);
+
+    border: 1px solid rgba(255,255,255,0.14);
+
+    .stripe {
+      display: flex;
+      align-items: center;
+      width: 104%;
+      height: 70px;
+      position: absolute;
+      top: 50%;
+      left: 48%;
+      transform-origin: 0% 50%;
+      transform: translate(0, -50%);
+    }
+
+    .str1 { transform: translate(0, -50%) rotate(-20deg); }
+    .str2 { transform: translate(0, -50%) rotate(-10deg); }
+    .str3 { transform: translate(0, -50%) rotate(0deg); }
+    .str4 { transform: translate(0, -50%) rotate(10deg); }
+    .str5 { transform: translate(0, -50%) rotate(20deg); }
+
+    .str1,
+    .str2,
+    .str3,
+    .str4,
+    .str5 {
+      .f { @include f; }
+      .s { @include s; }
+
+      .first {
+        position: relative;
+        width: 42px;
+        height: 1px;
+        background: linear-gradient(to right, var(--accent), transparent);
+
+        .chotucircle {
+          position: absolute;
+          right: -6px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: var(--accent);
+          box-shadow:
+            0 0 8px rgba(255,210,125,0.8),
+            0 0 20px rgba(255,210,125,0.6);
+        }
+      }
+    }
+  }
+
+  .panel {
+    width: 150px;
+    height: 60%;
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    align-items: center;
+
+    .mncircle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.3;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255,210,125,0.6);
+      transition: transform 0.3s ease;
+    }
+  }
+}
+
+.page2 {
+  width: 100%;
+  height: 40%;
+  background: #000000;
+}
